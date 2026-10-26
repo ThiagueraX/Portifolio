@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thiago Gró</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Thiago Lucas Gró, desenvolvedor front-end em Mococa-SP. Sites, landing pages, lojas e sistemas web feitos sob medida.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: marcenaria encontra código. Uma trena amarela atravessa a página;
+   seções são "peças" com cotas em mm, sobre papel de projeto quadriculado. */
+:root {
+  --paper: #e8ebe7;
+  --panel: #f4f6f3;
+  --ink: #18201d;
+  --muted: #56625d;
+  --line: #c4cbc6;
+  --tape: #f2b705;
+  --tape-ink: #1a1500;
+  --grid: rgba(24, 32, 29, .055);
+  --display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #111614; --panel: #18201d; --ink: #e5e9e4; --muted: #96a29c;
+    --line: #2c3632; --tape: #f2b705; --tape-ink: #1a1500; --grid: rgba(229, 233, 228, .045);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #111614; --panel: #18201d; --ink: #e5e9e4; --muted: #96a29c;
+  --line: #2c3632; --tape: #f2b705; --tape-ink: #1a1500; --grid: rgba(229, 233, 228, .045);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  font: 400 1.0625rem/1.65 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--tape); outline-offset: 3px; border-radius: 2px; }
+.wrap {
+  max-width: 1120px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.mono { font-family: var(--mono); font-size: .78rem; letter-spacing: .04em; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+
+/* ---------- Topo ---------- */
+.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
+.brand { font-family: var(--display); font-weight: 800; font-stretch: 125%; font-size: 1.05rem; text-decoration: none; letter-spacing: -.01em; display: flex; align-items: center; gap: 10px; }
+.brand i { width: 14px; height: 14px; background: var(--tape); display: inline-block; transform: rotate(45deg); }
+.nav { display: flex; gap: 22px; }
+.nav a { text-decoration: none; font-weight: 500; font-size: .95rem; color: var(--muted); }
+.nav a:hover { color: var(--ink); }
+@media (max-width: 720px) { .nav { display: none; } }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 11px 18px; border: 1.5px solid var(--ink); border-radius: 2px;
+  font: 600 .95rem/1 var(--body); text-decoration: none; cursor: pointer;
+  background: transparent; color: var(--ink); transition: transform .15s, background .15s;
+}
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--ink); }
+.btn.solid { background: var(--tape); color: var(--tape-ink); border-color: var(--tape-ink); }
+.btn.sm { padding: 8px 12px; font-size: .85rem; }
+
+/* ---------- Hero ---------- */
+.hero { padding-block: clamp(48px, 9vw, 104px) 40px; }
+.hero .eyebrow { color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 22px; }
+.hero .eyebrow span::before { content: "▸ "; color: var(--tape); }
+.hero h1 {
+  font-size: clamp(2.6rem, 8.4vw, 6.6rem); line-height: .92;
+  font-weight: 900; font-stretch: 112%; letter-spacing: -.035em;
+}
+.hero h1 .hl { background: linear-gradient(transparent 62%, var(--tape) 62%, var(--tape) 92%, transparent 92%); padding-inline: .04em; }
+.hero h1 .thin { font-weight: 400; font-stretch: 62%; letter-spacing: -.01em; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; align-items: end; margin-top: 36px; }
+.hero p.lead { font-size: 1.2rem; max-width: 34em; margin: 0; }
+.hero .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.idcard { border: 1.5px solid var(--ink); background: var(--panel); padding: 18px 18px 14px; position: relative; }
+.idcard::before { content: "FICHA TÉCNICA"; position: absolute; top: -9px; left: 14px; background: var(--paper); padding: 0 6px; font: 600 .7rem var(--mono); letter-spacing: .12em; }
+.idcard dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 7px 16px; }
+.idcard dt { font-family: var(--mono); font-size: .74rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; padding-top: 3px; }
+.idcard dd { margin: 0; font-weight: 500; }
+.status { display: inline-flex; align-items: center; gap: 8px; }
+.status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #2fb36d; box-shadow: 0 0 0 4px color-mix(in srgb, #2fb36d 25%, transparent); }
+@media (max-width: 820px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Trena ---------- */
+.tape {
+  height: 58px; background: var(--tape); color: var(--tape-ink);
+  border-block: 2px solid var(--tape-ink); position: relative; overflow: hidden;
+  margin-block: 8px 0;
+}
+.tape::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 22px;
+  background:
+    repeating-linear-gradient(90deg, var(--tape-ink) 0 1.5px, transparent 1.5px 60px),
+    repeating-linear-gradient(90deg, var(--tape-ink) 0 1px, transparent 1px 30px) 0 0 / 100% 14px no-repeat,
+    repeating-linear-gradient(90deg, var(--tape-ink) 0 1px, transparent 1px 6px) 0 0 / 100% 8px no-repeat;
+}
+.tape .track { position: absolute; left: 0; bottom: 6px; display: flex; white-space: nowrap; animation: slide 40s linear infinite; }
+.tape .track span { font: 600 .82rem var(--mono); letter-spacing: .1em; padding-right: 48px; }
+.tape .track b { font-family: var(--display); font-stretch: 125%; font-weight: 800; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* ---------- Seções ---------- */
+section.block { padding-block: clamp(64px, 9vw, 112px) 0; }
+.sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 48px; align-items: end; margin-bottom: 40px; }
+.sec-head .tag { display: block; margin-bottom: 12px; color: var(--muted); }
+.sec-head .tag em { font-style: normal; background: var(--ink); color: var(--paper); padding: 2px 7px; margin-right: 8px; }
+.sec-head h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1; font-weight: 800; font-stretch: 108%; letter-spacing: -.025em; }
+.sec-head p { margin: 0; color: var(--muted); max-width: 32em; }
+@media (max-width: 820px) { .sec-head { grid-template-columns: minmax(0, 1fr); } }
+
+/* Sobre */
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
+.about p { margin: 0 0 1em; max-width: 36em; }
+.about .big { font-family: var(--display); font-size: clamp(1.4rem, 2.6vw, 1.9rem); line-height: 1.25; font-weight: 600; font-stretch: 95%; letter-spacing: -.01em; }
+.numbers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1.5px solid var(--ink); margin-top: 28px; }
+.numbers div { padding: 14px 12px 0 0; }
+.numbers strong { display: block; font-family: var(--display); font-weight: 900; font-stretch: 115%; font-size: 2.4rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.numbers span { font-size: .85rem; color: var(--muted); }
+@media (max-width: 820px) { .about { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
+
+/* Serviços */
+.services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1.5px solid var(--ink); background: var(--panel); }
+.svc { padding: 28px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+.svc:nth-child(2n) { border-right: 0; }
+.svc:nth-last-child(-n+2) { border-bottom: 0; }
+.svc .dim { color: var(--muted); }
+.svc h3 { font-size: 1.5rem; font-weight: 800; font-stretch: 105%; letter-spacing: -.015em; }
+.svc p { margin: 0; color: var(--muted); }
+.svc ul { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.svc li { font: 500 .78rem var(--mono); border: 1px solid var(--line); padding: 3px 8px; }
+@media (max-width: 720px) {
+  .services { grid-template-columns: minmax(0, 1fr); }
+  .svc { border-right: 0; }
+  .svc:nth-last-child(2) { border-bottom: 1px solid var(--line); }
+}
+
+/* Processo */
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 56px; counter-reset: s; }
+.step { padding: 0 20px 0 0; position: relative; }
+.step .rule { height: 14px; border-left: 2px solid var(--ink); border-bottom: 2px solid var(--ink); margin-bottom: 16px; position: relative; }
+.step:last-child .rule { border-right: 2px solid var(--ink); }
+.step .n { font: 600 .74rem var(--mono); letter-spacing: .1em; color: var(--muted); }
+.step h4 { font-family: var(--display); font-size: 1.2rem; font-weight: 800; margin: 4px 0 6px; }
+.step p { margin: 0; font-size: .95rem; color: var(--muted); }
+@media (max-width: 820px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; } }
+@media (max-width: 460px) { .steps { grid-template-columns: minmax(0, 1fr); } }
+
+/* Projetos */
+.featured {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); border: 1.5px solid var(--ink);
+  background: var(--panel); margin-bottom: 28px;
+}
+.featured .info { padding: clamp(22px, 4vw, 40px); display: flex; flex-direction: column; gap: 14px; }
+.featured h3 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 900; font-stretch: 120%; letter-spacing: -.03em; line-height: 1; }
+.featured p { margin: 0; max-width: 34em; }
+.featured .viz { background: var(--ink); color: var(--paper); padding: 24px; display: flex; flex-direction: column; justify-content: center; gap: 10px; min-height: 280px; }
+.pipe { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.pipe .col { display: flex; flex-direction: column; gap: 6px; }
+.pipe .col > span { font: 600 .66rem var(--mono); letter-spacing: .1em; text-transform: uppercase; opacity: .65; }
+.pipe .card { background: color-mix(in srgb, var(--paper) 12%, transparent); border: 1px solid color-mix(in srgb, var(--paper) 22%, transparent); padding: 7px 8px; font-size: .74rem; line-height: 1.3; }
+.pipe .card.hot { background: var(--tape); color: var(--tape-ink); border-color: var(--tape); }
+.wa { margin-top: 6px; border: 1px solid color-mix(in srgb, var(--paper) 22%, transparent); padding: 10px; font-size: .78rem; display: grid; gap: 6px; }
+.wa .msg { background: color-mix(in srgb, #2fb36d 30%, transparent); padding: 6px 9px; justify-self: end; max-width: 80%; }
+.wa .msg.in { background: color-mix(in srgb, var(--paper) 14%, transparent); justify-self: start; }
+@media (max-width: 820px) { .featured { grid-template-columns: minmax(0, 1fr); } }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips span { font: 500 .74rem var(--mono); padding: 3px 8px; border: 1px solid var(--line); }
+.chips .live { background: var(--tape); color: var(--tape-ink); border-color: var(--tape); }
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.filters button { font: 500 .85rem var(--body); padding: 7px 14px; border: 1.5px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; border-radius: 99px; }
+.filters button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 960px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+.proj { border: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; transition: border-color .15s, transform .15s; }
+.proj:hover { border-color: var(--ink); transform: translateY(-3px); }
+.thumb { aspect-ratio: 16 / 9; max-width: 100%; position: relative; overflow: hidden; display: flex; align-items: flex-end; padding: 14px; color: #fff; }
+.thumb b { font-family: var(--display); font-weight: 900; font-stretch: 118%; font-size: 1.7rem; line-height: .95; letter-spacing: -.02em; position: relative; text-shadow: 0 2px 14px rgba(0,0,0,.35); }
+.thumb .bar { position: absolute; top: 0; left: 0; right: 0; height: 20px; background: rgba(0,0,0,.28); display: flex; align-items: center; gap: 5px; padding-left: 8px; }
+.thumb .bar i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.55); }
+.thumb .bar small { font: 500 .62rem var(--mono); color: rgba(255,255,255,.8); margin-left: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.proj .body { padding: 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.proj h3 { font-size: 1.15rem; font-weight: 800; font-stretch: 100%; }
+.proj p { margin: 0; color: var(--muted); font-size: .94rem; flex: 1; }
+.proj .links { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Stack */
+.stack { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1.5px solid var(--ink); }
+.stack > div { padding: 22px 22px 22px 0; border-bottom: 1px solid var(--line); }
+.stack h3 { font-size: 1rem; font-weight: 700; font-stretch: 100%; margin-bottom: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.meter { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; margin-bottom: 10px; }
+.meter .track { grid-column: 1 / -1; height: 6px; background: var(--line); position: relative; }
+.meter .track i { position: absolute; inset: 0 auto 0 0; background: var(--ink); }
+.meter span { font-weight: 500; font-size: .95rem; }
+.meter small { font: 500 .72rem var(--mono); color: var(--muted); }
+@media (max-width: 820px) { .stack { grid-template-columns: minmax(0, 1fr); } }
+
+/* Trajetória */
+.timeline { border-left: 2px solid var(--ink); margin-left: 6px; display: grid; gap: 34px; padding-left: 28px; }
+.tl { position: relative; display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 6px 28px; }
+.tl::before { content: ""; position: absolute; left: -36px; top: 7px; width: 12px; height: 12px; background: var(--paper); border: 2px solid var(--ink); }
+.tl.now::before { background: var(--tape); border-color: var(--tape-ink); }
+.tl .when { color: var(--muted); padding-top: 3px; }
+.tl h3 { font-size: 1.3rem; font-weight: 800; font-stretch: 102%; }
+.tl .org { font-weight: 600; color: var(--muted); }
+.tl p { margin: 6px 0 0; max-width: 40em; }
+@media (max-width: 640px) { .tl { grid-template-columns: minmax(0, 1fr); } }
+
+/* Contato */
+.contact { margin-top: clamp(72px, 10vw, 120px); background: var(--ink); color: var(--paper); }
+.contact .wrap { padding-block: clamp(56px, 8vw, 96px); display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 40px; align-items: end; }
+.contact h2 { font-size: clamp(2.4rem, 6.6vw, 5rem); line-height: .95; font-weight: 900; font-stretch: 115%; letter-spacing: -.035em; }
+.contact h2 span { color: var(--tape); }
+.contact p { color: color-mix(in srgb, var(--paper) 72%, transparent); max-width: 30em; }
+.contact .rows { display: grid; gap: 12px; }
+.crow { border: 1px solid color-mix(in srgb, var(--paper) 25%, transparent); padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.crow .k { font: 600 .7rem var(--mono); letter-spacing: .12em; text-transform: uppercase; opacity: .6; display: block; }
+.crow .v { font-weight: 600; word-break: break-all; user-select: all; }
+.crow .v a { text-decoration: none; }
+.crow button, .crow a.go { font: 600 .8rem var(--body); background: var(--tape); color: var(--tape-ink); border: 0; padding: 8px 12px; cursor: pointer; text-decoration: none; white-space: nowrap; }
+@media (max-width: 820px) { .contact .wrap { grid-template-columns: minmax(0, 1fr); } }
+footer { background: var(--ink); color: color-mix(in srgb, var(--paper) 55%, transparent); border-top: 1px solid color-mix(in srgb, var(--paper) 15%, transparent); }
+footer .wrap { padding-block: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+
+/* ---------- Discografia (CDs) ---------- */
+.disco { position: relative; }
+.stage {
+  position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--hh, 58px));
+  height: calc(100vh - var(--hh, 58px)); min-height: 540px; overflow: hidden;
+  perspective: 1500px; --cd: clamp(210px, 34vw, 430px);
+}
+.sheet {
+  position: absolute; z-index: 300; top: 20px;
+  left: max(16px, env(safe-area-inset-left, 0px));
+  width: min(320px, calc(100% - 32px));
+}
+.sheet .num { color: var(--muted); }
+.sheet h3 { font-size: clamp(1.6rem, 3.4vw, 2.5rem); font-weight: 900; font-stretch: 112%; letter-spacing: -.03em; line-height: .95; margin: 6px 0 12px; text-transform: uppercase; }
+.sheet dl { margin: 0; display: grid; grid-template-columns: 74px minmax(0, 1fr); border-top: 1.5px solid var(--ink); }
+.sheet dt, .sheet dd { padding: 6px 0; border-bottom: 1px solid var(--line); margin: 0; }
+.sheet dt { font: 600 .66rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-top: 8px; }
+.sheet dd { font-size: .9rem; font-weight: 500; text-align: right; }
+.sheet .hint { margin-top: 12px; color: var(--muted); }
+.sheet .hint b { color: var(--ink); }
+.ring { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
+.ring .cd { pointer-events: auto; }
+.cd {
+  position: absolute; left: 50%; top: 56%; width: var(--cd); height: var(--cd);
+  margin: calc(var(--cd) / -2) 0 0 calc(var(--cd) / -2);
+  border: 0; padding: 0; background: none; border-radius: 50%; cursor: pointer;
+  will-change: transform; filter: drop-shadow(0 26px 30px rgba(0, 0, 0, .28));
+  color: #fff;
+}
+.cd:focus-visible { outline: none; }
+.cd:focus-visible .face { box-shadow: 0 0 0 4px var(--tape); }
+.face {
+  position: absolute; inset: 0; border-radius: 50%; overflow: hidden;
+  -webkit-mask: radial-gradient(circle, transparent 0 7.6%, #000 7.9%);
+          mask: radial-gradient(circle, transparent 0 7.6%, #000 7.9%);
+}
+.face .art { position: absolute; inset: 0; }
+.face .art::before { content: ""; position: absolute; inset: 0; background: repeating-radial-gradient(circle, rgba(255,255,255,.05) 0 1px, transparent 1px 4px); }
+.face .label { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 13% 18% 15%; text-align: center; }
+.face .label small { font: 600 calc(var(--cd) * .026) var(--mono); letter-spacing: .16em; opacity: .85; }
+.face .label strong { font-family: var(--display); font-weight: 900; font-stretch: 118%; font-size: calc(var(--cd) * .1); line-height: .9; letter-spacing: -.03em; text-transform: uppercase; text-shadow: 0 2px 18px rgba(0,0,0,.35); }
+.face .label em { font: 500 calc(var(--cd) * .03) var(--body); font-style: normal; opacity: .9; }
+.face .hub {
+  position: absolute; inset: 37%; border-radius: 50%;
+  background: radial-gradient(circle, transparent 0 20%, rgba(255,255,255,.75) 21% 27%, rgba(225,230,235,.42) 28% 62%, rgba(255,255,255,.65) 63% 66%, rgba(200,206,212,.3) 67% 100%);
+}
+.face .rim {
+  position: absolute; inset: 0; border-radius: 50%; mix-blend-mode: screen; opacity: .55;
+  background:
+    radial-gradient(circle, transparent 0 94%, rgba(255,255,255,.75) 95.5%, rgba(170,180,190,.6) 100%),
+    conic-gradient(from 20deg, transparent 0 8%, rgba(255,255,255,.35) 12%, transparent 18% 50%, rgba(160,220,255,.3) 58%, transparent 64%);
+}
+.deck { position: absolute; z-index: 300; left: 0; right: 0; bottom: 18px; }
+.deck .wrap { display: flex; align-items: center; gap: 14px; }
+.deck .bar { flex: 1; height: 2px; background: var(--line); position: relative; }
+.deck .bar i { position: absolute; inset: 0 auto 0 0; background: var(--ink); width: 0; }
+.deck button { font: 600 .85rem var(--body); width: 40px; height: 40px; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer; border-radius: 50%; }
+.deck .count { font-variant-numeric: tabular-nums; min-width: 64px; text-align: center; }
+@media (max-width: 720px) {
+  .stage { --cd: clamp(200px, 62vw, 320px); }
+  .cd { top: 64%; }
+  .sheet dl { display: none; }
+}
+
+/* ---------- Página do projeto ---------- */
+.pg {
+  position: fixed; inset: 0; z-index: 60; overflow-y: auto; overscroll-behavior: contain;
+  background-color: var(--paper);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+  clip-path: circle(150% at var(--ox, 50%) var(--oy, 50%));
+  animation: open .65s cubic-bezier(.7, 0, .2, 1);
+}
+@keyframes open { from { clip-path: circle(0 at var(--ox, 50%) var(--oy, 50%)); } }
+.pg-top { position: sticky; top: 0; z-index: 2; background: color-mix(in srgb, var(--paper) 90%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.pg-top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 12px; }
+.pg-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 64px); align-items: center; padding-block: clamp(36px, 6vw, 72px); }
+.pg-hero .big { position: relative; width: min(100%, 440px); aspect-ratio: 1; max-width: 100%; margin-inline: auto; --cd: min(440px, 80vw); filter: drop-shadow(0 30px 40px rgba(0,0,0,.3)); }
+.pg-hero .big .face { animation: spin 14s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.pg-hero h1 { font-size: clamp(2.6rem, 7vw, 5.4rem); line-height: .9; font-weight: 900; font-stretch: 115%; letter-spacing: -.04em; text-transform: uppercase; margin: 10px 0 18px; }
+.pg-hero p { font-size: 1.15rem; margin: 0; max-width: 32em; }
+.pg-sec { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 12px 40px; padding-block: 36px; border-top: 1.5px solid var(--ink); }
+.pg-sec h2 { font-size: 1.05rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; }
+.pg-sec p { margin: 0 0 1em; max-width: 40em; }
+.pg-sec ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; counter-reset: c; max-width: 44em; }
+.pg-sec ol li { display: grid; grid-template-columns: 40px minmax(0, 1fr); counter-increment: c; }
+.pg-sec ol li::before { content: counter(c, decimal-leading-zero); font: 600 .78rem var(--mono); color: var(--muted); padding-top: 4px; }
+.tree { font: 400 .86rem/1.8 var(--mono); background: var(--panel); border: 1px solid var(--line); padding: 16px 20px; overflow-x: auto; white-space: pre; margin: 0; }
+.spec { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0; border: 1px solid var(--line); background: var(--panel); }
+.spec div { padding: 14px 16px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.spec span { display: block; font: 600 .66rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.spec b { font-weight: 600; }
+.visit {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px;
+  margin-block: 24px 64px; padding: clamp(22px, 4vw, 40px);
+  background: var(--tape); color: var(--tape-ink); border: 2px solid var(--tape-ink);
+  text-decoration: none; transition: transform .15s, box-shadow .15s;
+}
+a.visit:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--ink); }
+.visit small { font: 600 .74rem var(--mono); letter-spacing: .12em; display: block; margin-bottom: 6px; }
+.visit strong { font-family: var(--display); font-weight: 900; font-stretch: 115%; font-size: clamp(1.6rem, 5vw, 3.2rem); line-height: 1; letter-spacing: -.03em; display: block; }
+.visit .url { font: 500 .9rem var(--mono); display: block; margin-top: 8px; word-break: break-all; }
+.visit .arrow { font-family: var(--display); font-size: clamp(2.4rem, 7vw, 5rem); font-weight: 900; line-height: 1; }
+div.visit { background: var(--panel); color: var(--ink); border-color: var(--line); }
+@media (max-width: 820px) {
+  .pg-hero, .pg-sec { grid-template-columns: minmax(0, 1fr); }
+}
+body.locked { overflow: hidden; }
+
+.reveal { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+.reveal.d1 { animation-delay: .08s; } .reveal.d2 { animation-delay: .16s; } .reveal.d3 { animation-delay: .24s; }
+@keyframes rise { from { transform: translateY(14px); opacity: .001; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><i></i>THIAGO GRÓ</a>
+    <nav class="nav" aria-label="Seções">
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#trajetoria">Trajetória</a>
+    </nav>
+    <a class="btn solid sm" href="#contato">Fazer orçamento</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow mono reveal">
+        <span>Desenvolvedor Front-End</span>
+        <span>Mococa · SP</span>
+        <span>Atendo todo o Brasil</span>
+      </div>
+      <h1 class="reveal d1">Sites <span class="hl">sob medida</span>,<br><span class="thin">montados peça por peça.</span></h1>
+      <div class="hero-grid">
+        <div class="reveal d2">
+          <p class="lead">Sou o Thiago. Passei anos montando móveis planejados, onde um milímetro fora já estraga o acabamento. Hoje levo esse cuidado para a web: crio sites, landing pages e sistemas que encaixam no seu negócio do jeito certo.</p>
+          <div class="cta">
+            <a class="btn solid" href="#contato">Quero um site</a>
+            <a class="btn" href="#projetos">Ver projetos</a>
+          </div>
+        </div>
+        <aside class="idcard reveal d3" aria-label="Resumo">
+          <dl>
+            <dt>Nome</dt><dd>Thiago Lucas Gró</dd>
+            <dt>Idade</dt><dd>24 anos</dd>
+            <dt>Foco</dt><dd>HTML, CSS, JavaScript, React, Next.js</dd>
+            <dt>Formação</dt><dd>Técnico · ETEC Francisco Garcia</dd>
+            <dt>Status</dt><dd><span class="status">Aceitando projetos</span></dd>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div class="tape" aria-hidden="true">
+    <div class="track" id="track"></div>
+  </div>
+
+  <!-- SOBRE -->
+  <section class="block" id="sobre">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="tag mono"><em>A</em>Sobre mim</span><h2>Da marcenaria para o código.</h2></div>
+        <p>Medir, planejar e montar com acabamento. O processo é o mesmo, só mudou a ferramenta.</p>
+      </div>
+      <div class="about">
+        <div>
+          <p class="big">Desde 2022 trabalho como montador de móveis planejados na Modulart. Lá aprendi a ler projeto, respeitar medida e entregar no prazo para o cliente final.</p>
+        </div>
+        <div>
+          <p>Em paralelo comecei a estudar programação: primeiro HTML, CSS e JavaScript, depois React, Next.js, TypeScript e banco de dados. Cada estudo virou um site real publicado: barbearia, academia, restaurante, estacionamento, loja virtual e um portal gamer.</p>
+          <p>Hoje desenvolvo o <strong>Relayza</strong>, um sistema completo (SaaS) para agências organizarem leads, funil de vendas e conversas de WhatsApp. Meu objetivo é crescer como desenvolvedor front-end e ajudar negócios a terem uma presença online que passe confiança.</p>
+          <div class="numbers">
+            <div><strong id="nSites">10+</strong><span>sites publicados</span></div>
+            <div><strong>1</strong><span>SaaS em desenvolvimento</span></div>
+            <div><strong>2022</strong><span>início dos estudos e da carreira</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section class="block" id="servicos">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="tag mono"><em>B</em>Serviços</span><h2>O que eu monto para você.</h2></div>
+        <p>Todo projeto sai responsivo (funciona no celular), rápido e publicado online. Você só precisa me contar o que o seu negócio faz.</p>
+      </div>
+      <div class="services">
+        <article class="svc">
+          <span class="mono dim">Peça 01 · 1 a 3 páginas</span>
+          <h3>Landing page</h3>
+          <p>Uma página focada em vender um produto, serviço ou evento, com botão direto para o WhatsApp.</p>
+          <ul><li>Anúncios</li><li>Captação de clientes</li><li>WhatsApp</li></ul>
+        </article>
+        <article class="svc">
+          <span class="mono dim">Peça 02 · 3 a 6 páginas</span>
+          <h3>Site institucional</h3>
+          <p>O cartão de visitas da sua empresa: quem você é, serviços, fotos, localização e contato.</p>
+          <ul><li>Barbearias</li><li>Academias</li><li>Restaurantes</li><li>Comércio local</li></ul>
+        </article>
+        <article class="svc">
+          <span class="mono dim">Peça 03 · catálogo + carrinho</span>
+          <h3>Loja virtual</h3>
+          <p>Vitrine de produtos com categorias, carrinho e pedido enviado direto para você.</p>
+          <ul><li>Catálogo</li><li>Carrinho</li><li>Controle de estoque</li></ul>
+        </article>
+        <article class="svc">
+          <span class="mono dim">Peça 04 · sob consulta</span>
+          <h3>Sistema web</h3>
+          <p>Painéis com login, banco de dados e automações para organizar o dia a dia da empresa.</p>
+          <ul><li>Next.js</li><li>Banco de dados</li><li>Login</li><li>Integrações</li></ul>
+        </article>
+      </div>
+
+      <div class="steps">
+        <div class="step"><div class="rule"></div><span class="n">ETAPA 1</span><h4>Medição</h4><p>Conversamos sobre o seu negócio, público e objetivo do site.</p></div>
+        <div class="step"><div class="rule"></div><span class="n">ETAPA 2</span><h4>Projeto</h4><p>Defino páginas, textos e visual. Você aprova antes de eu codar.</p></div>
+        <div class="step"><div class="rule"></div><span class="n">ETAPA 3</span><h4>Montagem</h4><p>Desenvolvo o site e te mostro o andamento pelo link de teste.</p></div>
+        <div class="step"><div class="rule"></div><span class="n">ETAPA 4</span><h4>Entrega</h4><p>Publico no ar, com domínio, e ensino como pedir ajustes.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJETOS -->
+  <section class="block" id="projetos">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="tag mono"><em>C</em>Projetos</span><h2>Minha discografia.</h2></div>
+        <p>Cada CD é um projeto real. Role a página para girar a coleção e clique em um CD para ver o que é o site, como foi construído e o link para acessar.</p>
+      </div>
+    </div>
+    <div class="disco" id="disco">
+      <div class="stage" id="stage">
+        <div class="sheet" aria-live="polite">
+          <span class="num mono" id="sNum">FAIXA 01</span>
+          <h3 id="sName">Relayza</h3>
+          <dl>
+            <dt>Tipo</dt><dd id="sType">—</dd>
+            <dt>Ano</dt><dd id="sYear">—</dd>
+            <dt>Stack</dt><dd id="sStack">—</dd>
+            <dt>Status</dt><dd id="sStatus">—</dd>
+          </dl>
+          <p class="hint mono"><b>Clique no CD</b> para abrir o projeto</p>
+        </div>
+        <div class="ring" id="ring"></div>
+        <div class="deck">
+          <div class="wrap">
+            <button type="button" id="prev" aria-label="CD anterior">←</button>
+            <span class="count mono" id="count">01 / 10</span>
+            <button type="button" id="next" aria-label="Próximo CD">→</button>
+            <div class="bar"><i id="bar"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- HABILIDADES -->
+  <section class="block" id="habilidades">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="tag mono"><em>D</em>Ferramentas</span><h2>Minha caixa de ferramentas.</h2></div>
+        <p>O que uso no dia a dia, com o nível honesto de cada uma.</p>
+      </div>
+      <div class="stack" id="stack"></div>
+    </div>
+  </section>
+
+  <!-- TRAJETÓRIA -->
+  <section class="block" id="trajetoria">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="tag mono"><em>E</em>Trajetória</span><h2>Formação e experiência.</h2></div>
+        <p>Do ensino técnico ao primeiro SaaS, sempre estudando e trabalhando ao mesmo tempo.</p>
+      </div>
+      <div class="timeline">
+        <div class="tl now">
+          <span class="when mono">2023 — HOJE</span>
+          <div><h3>Desenvolvedor Front-End</h3><span class="org">Projetos próprios e freelancer</span>
+          <p>Criação e publicação de sites para negócios locais e desenvolvimento do Relayza, um SaaS com Next.js, Prisma, PostgreSQL e integração com a API do WhatsApp.</p></div>
+        </div>
+        <div class="tl">
+          <span class="when mono">JUN 2022 — HOJE</span>
+          <div><h3>Montador de móveis planejados</h3><span class="org">Modulart</span>
+          <p>Leitura de projetos, montagem e instalação no cliente com acabamento de precisão. Experiência que trouxe disciplina, atenção a detalhes e contato direto com o cliente final.</p></div>
+        </div>
+        <div class="tl">
+          <span class="when mono">FORMAÇÃO</span>
+          <div><h3>Curso Técnico</h3><span class="org">ETEC Francisco Garcia</span>
+          <p>Formação técnica pelo Centro Paula Souza.</p></div>
+        </div>
+        <div class="tl">
+          <span class="when mono">FORMAÇÃO</span>
+          <div><h3>Ensino Médio completo</h3><span class="org">ETEC Francisco Garcia</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- CONTATO -->
+<section class="contact" id="contato">
+  <div class="wrap">
+    <div>
+      <span class="mono" style="color:var(--tape)">VAMOS CONVERSAR</span>
+      <h2>Tem um negócio?<br><span>Ele merece um site.</span></h2>
+      <p>Me mande uma mensagem contando o que você precisa. Respondo com uma proposta sem compromisso. Também estou aberto a vagas de Desenvolvedor Front-End, inclusive com mudança de cidade.</p>
+    </div>
+    <div class="rows">
+      <div class="crow">
+        <div><span class="k">E-mail</span><span class="v" id="mail"><a href="mailto:thiagoosortudo@gmail.com">thiagoosortudo@gmail.com</a></span></div>
+        <button type="button" id="copy">Copiar</button>
+      </div>
+      <div class="crow">
+        <div><span class="k">GitHub</span><span class="v"><a href="https://github.com/ThiagueraX" target="_blank" rel="noopener">github.com/ThiagueraX</a></span></div>
+        <a class="go" href="https://github.com/ThiagueraX" target="_blank" rel="noopener">Abrir ↗</a>
+      </div>
+      <div class="crow">
+        <div><span class="k">Localização</span><span class="v">Mococa, São Paulo · Brasil</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="pg" id="pg" hidden role="dialog" aria-label="Projeto"></div>
+<footer>
+  <div class="wrap mono">
+    <span>© <span id="yr">2026</span> Thiago Lucas Gró</span>
+    <span>Feito à mão, sob medida.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Trena
+  var t = document.getElementById('track'), s = '';
+  for (var i = 0; i < 2; i++) {
+    s += '<span><b>HTML</b> 0 mm</span><span><b>CSS</b> 600 mm</span><span><b>JAVASCRIPT</b> 1200 mm</span><span><b>REACT</b> 1800 mm</span><span><b>NEXT.JS</b> 2400 mm</span><span><b>TYPESCRIPT</b> 3000 mm</span><span><b>TAILWIND</b> 3600 mm</span><span><b>PRISMA</b> 4200 mm</span><span><b>POSTGRESQL</b> 4800 mm</span><span><b>VERCEL</b> 5400 mm</span>';
+  }
+  t.innerHTML = s;
+
+  // Projetos: cada um vira um CD
+  var gh = 'https://github.com/ThiagueraX/';
+  var P = [
+    { id: 'relayza', n: 'Relayza', tipo: 'Sistema SaaS', ano: '2026', status: 'Em desenvolvimento', url: null, repo: null,
+      bg: 'radial-gradient(circle at 30% 30%,#f2b705,transparent 45%),linear-gradient(135deg,#0d1311,#1f2e29 55%,#2fb36d)',
+      tech: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'Prisma', 'PostgreSQL', 'WhatsApp Cloud API', 'Stripe'],
+      resumo: 'Central de operação comercial para agências: leads, funil de vendas, conversas de WhatsApp, agenda e lembretes no mesmo lugar.',
+      oque: 'O Relayza é o meu projeto principal. Cada agência cria um espaço de trabalho próprio onde organiza os leads, acompanha o funil de vendas, conversa com os clientes pelo WhatsApp e recebe lembretes automáticos. O sistema também tem planos de assinatura para ser vendido como serviço.',
+      como: ['Estruturei o app com Next.js 16 e React 19 em TypeScript, com o visual em Tailwind CSS 4.', 'Modelei o banco PostgreSQL com Prisma, usando migrações versionadas para cada mudança.', 'Criei login com sessão segura (senhas com bcrypt e tokens JWT).', 'Integrei a API oficial do WhatsApp (Cloud API) com webhook e tokens guardados criptografados.', 'Conectei o Stripe para as assinaturas e escrevi testes automatizados que simulam rede e banco.'],
+      files: 'relayza/\n├── src/          telas e rotas do app\n├── prisma/       schema e migrações\n├── tests/        testes automatizados\n├── scripts/      verificação no navegador\n├── docs/\n└── package.json' },
+    { id: 'loja', n: 'Loja da Sandra', tipo: 'Loja / Landing page', ano: '2026', status: 'No ar', url: 'https://loja-acet3.vercel.app', repo: 'Loja',
+      bg: 'radial-gradient(circle at 70% 25%,#fde68a,transparent 40%),linear-gradient(135deg,#4a0d2e,#db2777 60%,#fda4af)',
+      tech: ['HTML', 'CSS', 'JavaScript', 'WhatsApp (wa.me)', 'SEO'],
+      resumo: 'Landing page de moda com um robô de primeiro atendimento que qualifica a cliente e entrega tudo pronto no WhatsApp da loja.',
+      oque: 'Site feito para a Loja da Sandra, uma loja de roupas real. O robô do site pergunta o que a cliente procura e qual o tamanho dela. Depois abre o WhatsApp com a mensagem já escrita, e a loja recebe o pedido organizado no aplicativo que já usa. Sem API, sem servidor e sem custo mensal.',
+      como: ['Usei o Instagram da loja como referência de cores e estilo.', 'Construí a página em HTML, CSS e JavaScript puro, separando estilos e scripts em pastas.', 'Programei o robô de atendimento com perguntas em etapas.', 'Gerei o link wa.me com o texto preenchido para levar a conversa ao WhatsApp.', 'Adicionei sitemap.xml e robots.txt para o Google encontrar o site e publiquei na Vercel.'],
+      files: 'Loja/\n├── index.html\n├── css/\n├── js/\n├── imagens/\n├── assets/\n├── test/\n├── sitemap.xml\n└── robots.txt' },
+    { id: 'aura', n: 'AURA Mococa', tipo: 'Site + bilheteria', ano: '2026', status: 'Código no GitHub', url: null, repo: 'AURA',
+      bg: 'radial-gradient(circle at 35% 70%,#c4b5fd,transparent 42%),linear-gradient(135deg,#050507,#312e81 55%,#7c3aed)',
+      tech: ['HTML', 'CSS', 'JavaScript', 'PWA (manifest)'],
+      resumo: 'Site oficial de uma casa de eventos em Mococa com sistema próprio de ingressos, portaria e painel administrativo.',
+      oque: 'A AURA é um projeto de site para vida noturna e eventos em Mococa. Além da página principal com shows e avaliações, tem um sistema de bilhetagem próprio: o público compra o ingresso, a portaria valida na entrada e a administração acompanha tudo em um painel com relatório de auditoria.',
+      como: ['Planejei a jornada do usuário em seções: cabeçalho, hero, shows, ingressos, avaliações e suporte.', 'Criei páginas separadas para ingresso, portaria, painel admin e relatório de auditoria.', 'Organizei estilos e scripts em pastas css/ e js/, com testes em uma pasta própria.', 'Adicionei manifest.json para o site poder ser instalado no celular como app.'],
+      files: 'AURA/\n├── index.html\n├── ingresso.html\n├── portaria.html\n├── admin.html\n├── relatorio-auditoria.html\n├── css/\n├── js/\n├── testes/\n└── manifest.json' },
+    { id: 'lacomideira', n: 'La Comideira', tipo: 'Restaurante', ano: '2026', status: 'Código no GitHub', url: null, repo: 'LaComideira',
+      bg: 'radial-gradient(circle at 50% 50%,#fef3c7 0 30%,transparent 31%),linear-gradient(90deg,#166534 0 33%,#f5f5f4 33% 66%,#b91c1c 66%)',
+      ink: '#1c1917',
+      tech: ['HTML', 'CSS', 'JavaScript'],
+      resumo: 'Landing page de restaurante italiano em Mococa, com buffet, vinhos e uma página de pedido para delivery.',
+      oque: 'Site para o restaurante La Comideira, em Mococa-SP. O objetivo é atrair novos clientes, mostrar o buffet self-service e a seleção de vinhos, e facilitar os pedidos de delivery com uma página de pedido própria.',
+      como: ['Desenvolvi em HTML, CSS e JavaScript puro, pensando primeiro no celular (mobile-first).', 'Montei as seções: hero, sobre, buffet e especialidades, galeria, localização e contato.', 'Criei uma página de pedido separada (pedido.html) com seu próprio estilo e script.', 'Usei animações sutis e fontes do Google Fonts para um visual premium.'],
+      files: 'LaComideira/\n├── index.html\n├── style.css\n├── script.js\n├── pedido.html\n├── pedido.css\n└── pedido.js' },
+    { id: 'bajas', n: 'Bajas', tipo: 'Site com cardápio', ano: '2026', status: 'No ar', url: 'https://bajas-site.vercel.app', repo: 'bajas-site',
+      bg: 'radial-gradient(circle at 70% 70%,#fed7aa,transparent 40%),linear-gradient(135deg,#1c1917,#9a3412 55%,#f97316)',
+      tech: ['HTML', 'CSS', 'JavaScript', 'SEO'],
+      resumo: 'Site de estabelecimento com página de cardápio própria e preparado para aparecer no Google.',
+      oque: 'Site institucional com página inicial e cardápio separado, para o cliente conhecer o lugar e ver os produtos antes de pedir.',
+      como: ['Separei o projeto em páginas (início e cardápio) com CSS e JS em pastas próprias.', 'Criei um favicon em SVG para a marca aparecer na aba do navegador.', 'Adicionei sitemap.xml e robots.txt para SEO.', 'Publiquei na Vercel com deploy automático a partir do GitHub.'],
+      files: 'bajas-site/\n├── index.html\n├── cardapio.html\n├── css/\n├── js/\n├── imagens/\n├── favicon.svg\n├── sitemap.xml\n└── robots.txt' },
+    { id: 'automotive', n: 'Antigravity Auto', tipo: 'Automotivo', ano: '2026', status: 'No ar', url: 'https://estacionamento-site.vercel.app', repo: 'Estacionamento-site',
+      bg: 'radial-gradient(circle at 30% 70%,#facc15,transparent 38%),linear-gradient(135deg,#020617,#1e3a8a 60%,#38bdf8)',
+      tech: ['HTML', 'CSS', 'JavaScript'],
+      resumo: 'Site automotivo com animação de quadros no scroll e uma página de veículos.',
+      oque: 'Site do segmento automotivo com visual escuro e moderno. A página inicial apresenta a marca com uma animação feita a partir de uma sequência de quadros, e uma página separada lista os veículos.',
+      como: ['Estruturei em index.html e veiculos.html, com um style.css e um app.js compartilhados.', 'Preparei a sequência de imagens (pasta frames) para a animação controlada pelo scroll.', 'Organizei as fotos dos carros em uma pasta própria.', 'Publiquei na Vercel.'],
+      files: 'Estacionamento-site/\n├── index.html\n├── veiculos.html\n├── style.css\n├── app.js\n├── frames/\n└── cars/' },
+    { id: 'nexus', n: 'Nexus Gaming', tipo: 'Portal gamer', ano: '2026', status: 'No ar', url: 'https://nexus-gaming-one.vercel.app', repo: 'Nexus-gaming',
+      bg: 'radial-gradient(circle at 70% 30%,#22d3ee,transparent 40%),linear-gradient(135deg,#12052e,#5b21b6 60%,#a21caf)',
+      tech: ['HTML', 'CSS', 'Vídeo'],
+      resumo: 'Portal para gamers com destaques de jogos, imagens e vídeos em um visual escuro de interface de jogo.',
+      oque: 'Site temático para o público gamer, com destaques de jogos, galeria de imagens e vídeos. O visual escuro com cores neon lembra a interface de um jogo.',
+      como: ['Construí a página inteira em um único index.html, com HTML e CSS.', 'Organizei as mídias em pastas de imagens e vídeos.', 'Ajustei o layout para funcionar bem no celular.', 'Publiquei na Vercel.'],
+      files: 'Nexus-gaming/\n├── index.html\n├── Imagens/\n└── Videos/' },
+    { id: 'academia', n: 'High Performance', tipo: 'Academia', ano: '2026', status: 'No ar', url: 'https://projetos-sites-academia.vercel.app', repo: 'Projetos-Sites-Academia',
+      bg: 'radial-gradient(circle at 30% 30%,#fb7185,transparent 40%),linear-gradient(135deg,#0a0a0a,#450a0a 55%,#e11d48)',
+      tech: ['HTML', 'CSS'],
+      resumo: 'Site de academia com planos, modalidades e chamada para matrícula.',
+      oque: 'Site para uma academia de alto desempenho: apresenta a estrutura, as modalidades e os planos, e leva o visitante a fazer a matrícula.',
+      como: ['Desenvolvi em uma única página (index.html) com HTML e CSS.', 'Dividi o conteúdo em seções: apresentação, modalidades, planos e contato.', 'Usei vermelho e preto para passar energia e força.', 'Publiquei na Vercel.'],
+      files: 'Projetos-Sites-Academia/\n└── index.html' },
+    { id: 'barbearia', n: 'Barbearia', tipo: 'Barbearia', ano: '2026', status: 'No ar', url: 'https://projetos-sites-pi.vercel.app', repo: 'Projetos-Sites',
+      bg: 'radial-gradient(circle at 70% 70%,#fcd34d,transparent 38%),linear-gradient(135deg,#1c1410,#5c3a1e 55%,#c8963e)',
+      tech: ['HTML', 'CSS'],
+      resumo: 'Site institucional de barbearia com serviços, preços e contato.',
+      oque: 'Meu primeiro site de negócio local: uma barbearia com apresentação, lista de serviços e preços, e contato para agendar.',
+      como: ['Construí em uma única página (index.html) com HTML e CSS.', 'Escolhi tons de madeira e dourado para combinar com o clima de barbearia clássica.', 'Organizei os serviços e preços em uma tabela fácil de ler no celular.', 'Publiquei na Vercel.'],
+      files: 'Projetos-Sites/\n└── index.html' },
+    { id: 'musica', n: 'Música', tipo: 'Site temático', ano: '2026', status: 'No ar', url: 'https://musica-site-theta.vercel.app', repo: 'Musica-site',
+      bg: 'radial-gradient(circle at 30% 70%,#a3e635,transparent 40%),linear-gradient(135deg,#020617,#0f766e 60%,#2dd4bf)',
+      tech: ['HTML', 'CSS', 'JavaScript', 'Vídeo'],
+      resumo: 'Site sobre música com vídeo de fundo e interações em JavaScript.',
+      oque: 'Site temático sobre música, com vídeo, destaques e interações feitas em JavaScript.',
+      como: ['Separei estrutura, estilo e comportamento em index.html, style.css e script.js.', 'Usei vídeo como elemento principal da página.', 'Adicionei interações com JavaScript.', 'Publiquei na Vercel.'],
+      files: 'Musica-site/\n├── index.html\n├── style.css\n├── script.js\n└── video/' }
+  ];
+  var N = P.length;
+  document.getElementById('nSites').textContent = P.filter(function (p) { return p.url; }).length + '+';
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function face(p, i) {
+    return '<span class="face"><span class="art" style="background:' + p.bg + '"></span>' +
+      '<span class="label" style="color:' + (p.ink || '#fff') + '"><small>THIAGO GRÓ · ' + p.ano + '</small>' +
+      '<strong>' + esc(p.n) + '</strong><em>Faixa ' + pad(i + 1) + ' · ' + esc(p.tipo) + '</em></span>' +
+      '<span class="hub"></span><span class="rim"></span></span>';
+  }
+
+  var ring = document.getElementById('ring'), disco = document.getElementById('disco'), stage = document.getElementById('stage');
+  ring.innerHTML = P.map(function (p, i) {
+    return '<button type="button" class="cd" data-i="' + i + '" aria-label="Abrir projeto ' + esc(p.n) + '">' + face(p, i) + '</button>';
+  }).join('');
+  var cds = [].slice.call(ring.children), faces = cds.map(function (c) { return c.firstChild; });
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pos = 0, target = 0, active = -1, STEP = 0.55; // vh de rolagem por CD
+
+  function layout() {
+    var hh = document.querySelector('.top').offsetHeight;
+    document.documentElement.style.setProperty('--hh', hh + 'px');
+    disco.style.height = (stage.offsetHeight + (N - 1) * innerHeight * STEP) + 'px';
+  }
+  function readScroll() {
+    var r = disco.getBoundingClientRect(), range = disco.offsetHeight - stage.offsetHeight;
+    var hh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hh')) || 58;
+    var p = range > 0 ? (hh - r.top) / range : 0;
+    target = Math.max(0, Math.min(1, p)) * (N - 1);
+  }
+  function setSheet(i) {
+    var p = P[i];
+    document.getElementById('sNum').textContent = 'FAIXA ' + pad(i + 1);
+    document.getElementById('sName').textContent = p.n;
+    document.getElementById('sType').textContent = p.tipo;
+    document.getElementById('sYear').textContent = p.ano;
+    document.getElementById('sStack').textContent = p.tech.slice(0, 3).join(', ');
+    document.getElementById('sStatus').textContent = p.status;
+    document.getElementById('count').textContent = pad(i + 1) + ' / ' + pad(N);
+  }
+  function draw() {
+    var cd = cds[0].offsetWidth, gap = cd * 0.8;
+    for (var i = 0; i < N; i++) {
+      var d = i - pos, ad = Math.abs(d);
+      var x = d * gap, y = ad * ad * cd * 0.05 - ad * cd * 0.02, z = -ad * 170;
+      var s = 1 - Math.min(ad, 3) * 0.07;
+      cds[i].style.transform = 'translate3d(' + x + 'px,' + y + 'px,' + z + 'px) rotateY(' + (-14 - d * 9) + 'deg) rotateX(24deg) rotateZ(' + (-d * 10) + 'deg) scale(' + s + ')';
+      cds[i].style.zIndex = 200 - Math.round(ad * 10);
+      cds[i].style.opacity = ad > 3.4 ? 0 : 1;
+      cds[i].tabIndex = ad < 0.5 ? 0 : -1;
+      faces[i].style.transform = 'rotate(' + (pos * 110 + i * 41) + 'deg)';
+    }
+    var a = Math.round(pos);
+    if (a !== active) { active = a; setSheet(a); }
+    document.getElementById('bar').style.width = (N > 1 ? pos / (N - 1) * 100 : 0) + '%';
+  }
+  function tick() {
+    var diff = target - pos;
+    pos = reduce || Math.abs(diff) < 0.001 ? target : pos + diff * 0.12;
+    draw();
+    requestAnimationFrame(tick);
+  }
+  function goTo(i) {
+    i = Math.max(0, Math.min(N - 1, i));
+    var range = disco.offsetHeight - stage.offsetHeight;
+    var hh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hh')) || 58;
+    var top = disco.getBoundingClientRect().top + scrollY - hh;
+    scrollTo({ top: top + range * i / (N - 1), behavior: reduce ? 'auto' : 'smooth' });
+  }
+  layout(); readScroll(); pos = target; draw(); requestAnimationFrame(tick);
+  addEventListener('scroll', readScroll, { passive: true });
+  addEventListener('resize', function () { layout(); readScroll(); });
+  document.getElementById('prev').addEventListener('click', function () { goTo(active - 1); });
+  document.getElementById('next').addEventListener('click', function () { goTo(active + 1); });
+  stage.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); goTo(active + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(active - 1); }
+  });
+  ring.addEventListener('click', function (e) {
+    var b = e.target.closest('.cd'); if (!b) return;
+    openPage(+b.dataset.i, e.clientX, e.clientY, true);
+  });
+
+  // Página do projeto
+  var pg = document.getElementById('pg'), savedY = 0;
+  function openPage(i, x, y, push) {
+    var p = P[i];
+    savedY = scrollY;
+    pg.style.setProperty('--ox', (x != null ? x : innerWidth / 2) + 'px');
+    pg.style.setProperty('--oy', (y != null ? y : innerHeight / 2) + 'px');
+    var link = p.url
+      ? '<a class="visit" href="' + p.url + '" target="_blank" rel="noopener"><span><small>ACESSAR O SITE</small><strong>Visitar ' + esc(p.n) + '</strong><span class="url">' + p.url.replace('https://', '') + '</span></span><span class="arrow">↗</span></a>'
+      : p.repo
+        ? '<a class="visit" href="' + gh + p.repo + '" target="_blank" rel="noopener"><span><small>VER O PROJETO</small><strong>Código no GitHub</strong><span class="url">github.com/ThiagueraX/' + p.repo + '</span></span><span class="arrow">↗</span></a>'
+        : '<div class="visit"><span><small>EM DESENVOLVIMENTO</small><strong>Link em breve</strong><span class="url">Quer ver uma demonstração? Fale comigo pelo contato.</span></span></div>';
+    pg.innerHTML =
+      '<div class="pg-top"><div class="wrap"><button type="button" class="btn sm" id="back">← Voltar aos CDs</button><span class="mono">FAIXA ' + pad(i + 1) + ' / ' + pad(N) + '</span></div></div>' +
+      '<div class="wrap">' +
+        '<div class="pg-hero"><div class="big">' + face(p, i) + '</div>' +
+        '<div><span class="mono" style="color:var(--muted)">' + esc(p.tipo).toUpperCase() + ' · ' + p.ano + '</span><h1>' + esc(p.n) + '</h1><p>' + esc(p.resumo) + '</p></div></div>' +
+        '<div class="pg-sec"><h2>O que é</h2><div><p>' + esc(p.oque) + '</p></div></div>' +
+        '<div class="pg-sec"><h2>Ficha técnica</h2><div class="spec">' +
+          '<div><span>Tipo</span><b>' + esc(p.tipo) + '</b></div><div><span>Ano</span><b>' + p.ano + '</b></div>' +
+          '<div><span>Status</span><b>' + esc(p.status) + '</b></div><div><span>Hospedagem</span><b>' + (p.url ? 'Vercel' : p.repo ? 'GitHub' : 'Privado') + '</b></div></div></div>' +
+        '<div class="pg-sec"><h2>Como foi construído</h2><div><div class="chips" style="margin-bottom:18px">' + p.tech.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div><ol>' +
+          p.como.map(function (c) { return '<li><span>' + esc(c) + '</span></li>'; }).join('') + '</ol></div></div>' +
+        '<div class="pg-sec"><h2>Estrutura do projeto</h2><div style="min-width:0"><pre class="tree">' + esc(p.files) + '</pre></div></div>' +
+        link +
+      '</div>';
+    pg.hidden = false; pg.scrollTop = 0;
+    document.body.classList.add('locked');
+    if (push) { try { history.pushState({ p: p.id }, '', '#' + p.id); } catch (e) {} }
+    document.getElementById('back').addEventListener('click', function () { closePage(true); });
+    document.getElementById('back').focus({ preventScroll: true });
+  }
+  function closePage(pop) {
+    if (pg.hidden) return;
+    pg.hidden = true; pg.innerHTML = '';
+    document.body.classList.remove('locked');
+    scrollTo(0, savedY);
+    if (pop) { try { history.replaceState(null, '', '#projetos'); } catch (e) {} }
+    var b = cds[active]; if (b) b.focus({ preventScroll: true });
+  }
+  function fromHash() {
+    var h = location.hash.slice(1), i = P.findIndex(function (p) { return p.id === h; });
+    if (i >= 0) openPage(i, null, null, false); else closePage(false);
+  }
+  addEventListener('popstate', fromHash);
+  addEventListener('hashchange', fromHash);
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') closePage(true); });
+  fromHash();
+
+  // Habilidades
+  var S = [
+    ['Front-End', [['HTML', 90, 'Avançado'], ['CSS', 85, 'Avançado'], ['JavaScript', 70, 'Intermediário'], ['React', 55, 'Intermediário']]],
+    ['Full-Stack', [['Next.js', 55, 'Intermediário'], ['TypeScript', 45, 'Em evolução'], ['Tailwind CSS', 60, 'Intermediário'], ['Prisma + PostgreSQL', 40, 'Em evolução']]],
+    ['Ferramentas e outros', [['Git e GitHub', 65, 'Intermediário'], ['Vercel (deploy)', 75, 'Intermediário'], ['Pacote Office', 55, 'Word interm. · Excel básico'], ['Inglês', 30, 'Básico']]]
+  ];
+  document.getElementById('stack').innerHTML = S.map(function (g) {
+    return '<div><h3>' + g[0] + '</h3>' + g[1].map(function (m) {
+      return '<div class="meter"><span>' + m[0] + '</span><small>' + m[2] + '</small><div class="track"><i style="width:' + m[1] + '%"></i></div></div>';
+    }).join('') + '</div>';
+  }).join('');
+
+  // Copiar e-mail
+  var btn = document.getElementById('copy'), mail = 'thiagoosortudo@gmail.com';
+  btn.addEventListener('click', function () {
+    var done = function () { btn.textContent = 'Copiado!'; setTimeout(function () { btn.textContent = 'Copiar'; }, 1800); };
+    try {
+      navigator.clipboard.writeText(mail).then(done, function () { selectMail(); });
+    } catch (e) { selectMail(); }
+  });
+  function selectMail() {
+    var r = document.createRange(); r.selectNodeContents(document.getElementById('mail'));
+    var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    btn.textContent = 'Selecionado';
+  }
+  document.getElementById('yr').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
